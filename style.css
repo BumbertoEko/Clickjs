@@ -11,6 +11,8 @@
 }
 
 button{
+    margin: 10px;
+    border-radius: 16px;
     background-color: rgb(255, 255, 255);
     box-shadow: 2px 2px ;
 
@@ -68,7 +70,38 @@ button:active
     font-size: 40px;
 }
 
-button{
-    margin: 10px;
-    border-radius: 16px;
+#earned_popup_numbers_bounds{
+
+    margin-left: auto;
+    margin-right: auto;
+
+    width: 80vw;
+    height: 40vh;
+}
+
+@keyframes fade_out {
+    from {color: black;}
+    to {color: white;}
+}
+@keyframes fade_out_auto {
+    from {color: rgb(0, 119, 255);}
+    to {color: white;}
+}
+
+.earned_popup_numbers{
+    position: absolute;
+    display: inline-block;
+    color: black;
+
+    animation-name: fade_out;
+    animation-duration: 1s;
+}
+
+.earned_popup_numbers_auto{
+    position: absolute;
+    display: inline-block;
+    color: black;
+
+    animation-name: fade_out_auto;
+    animation-duration: 1s;
 }

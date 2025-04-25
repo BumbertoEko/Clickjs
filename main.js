@@ -1,4 +1,4 @@
-var clicks = 0;
+var clicks = 110;
 var click_increase = 1;
 
 var auto_cost = 20;
@@ -12,9 +12,11 @@ var combo_streak = 0;
 function click_increase_update_counter()
 {
     clicks += click_increase;
+    earned_popup_numbers_random_position();
+
     if(combo_streak < 75) combo_streak += 1; //max limit to combo
     document.getElementById("click").innerText = clicks;
-    refresh_clicks()
+    refresh_clicks();
 }
 
 function enable_auto_click()
@@ -29,7 +31,7 @@ function enable_auto_click()
         }
         else auto_click = false;
     }
-    refresh_clicks()
+    refresh_clicks();
 }
 
 setInterval(combo, 500);
@@ -46,6 +48,7 @@ function auto_click_action()
 {
         setInterval(function(){
             clicks += 1
+            earned_popup_numbers_random_position_auto();
             document.getElementById("click").innerText = clicks;
         },1000);
 }
@@ -57,7 +60,7 @@ function increase_click_amount()
         clicks -= 20;
         click_increase += 1;
     }
-    refresh_clicks()
+    refresh_clicks();
 }
 
 function auto_click_speed_upgrade()
@@ -68,8 +71,51 @@ function auto_click_speed_upgrade()
             auto_click_firerate -= 5;
             
         }
-        refresh_clicks()
+        refresh_clicks();
 }
+
+function earned_popup_numbers_random_position()
+{
+    var popup_bounds = document.getElementById("earned_popup_numbers_bounds");
+    var popup_number = document.createElement("div");
+    var popup_actual_number = document.createElement("h1");
+
+    popup_number.classList.add("earned_popup_numbers");
+
+    popup_bounds.appendChild(popup_number);
+    popup_number.appendChild(popup_actual_number);
+
+    popup_actual_number.innerText = "$" + click_increase
+
+    popup_number.style.marginLeft = (Math.random() * 80) + "vw";
+    popup_number.style.marginTop = (Math.random() * 30) + "vh";
+
+    setTimeout(() => {
+        popup_number.remove();
+    }, 1000)
+}
+// i can make the auto click use a single function but i cant be bothered
+function earned_popup_numbers_random_position_auto()
+{
+    var popup_bounds = document.getElementById("earned_popup_numbers_bounds");
+    var popup_number = document.createElement("div");
+    var popup_actual_number = document.createElement("h1");
+
+    popup_number.classList.add("earned_popup_numbers_auto");
+
+    popup_bounds.appendChild(popup_number);
+    popup_number.appendChild(popup_actual_number);
+
+    popup_actual_number.innerText = "$" + 1
+
+    popup_number.style.marginLeft = (Math.random() * 80) + "vw";
+    popup_number.style.marginTop = (Math.random() * 30) + "vh";
+
+    setTimeout(() => {
+        popup_number.remove();
+    }, 1000)
+}
+
 
 function refresh_clicks()
 {
