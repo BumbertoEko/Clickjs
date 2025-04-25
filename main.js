@@ -1,4 +1,4 @@
-var clicks = 110;
+var clicks = 1;
 var click_increase = 1;
 
 var auto_cost = 20;
@@ -50,7 +50,7 @@ function auto_click_action()
             clicks += 1
             earned_popup_numbers_random_position_auto();
             document.getElementById("click").innerText = clicks;
-        },1000);
+        },auto_click_firerate);
 }
 
 function increase_click_amount()
@@ -68,7 +68,7 @@ function auto_click_speed_upgrade()
     if(clicks >= 250)
         {
             clicks -= 250;
-            auto_click_firerate -= 5;
+            auto_click_firerate -= 10;
             
         }
         refresh_clicks();
