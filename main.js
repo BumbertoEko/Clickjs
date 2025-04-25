@@ -158,6 +158,11 @@ function refresh_upgrade_menu()
 function refresh_clicks()
 {
     //refresh and they also update the button prices
+    document.getElementById("click_upgrade_total").innerText = "Total Click Gain: " + click_addition;
+    document.getElementById("combo_upgrade_total").innerText = "Total Combo Upgrades: " + total_combo_upgrade;
+    document.getElementById("auto_click_upgrade_total").innerText = "Total Auto Click Upgrades: " + total_auto_click_purchases;
+    document.getElementById("auto_click_speed_upgrade_total").innerText = "Total Auto Click Speed Upgrades: " + total_auto_click_speed_upgrade;
+
     document.getElementById("upgrade_click_cost").innerText = (99 * total_click_upgrade);
     document.getElementById("upgrade_auto_click_cost").innerText = (499 * total_auto_click_purchases);
     document.getElementById("upgrade_combo_cost").innerText = (499 * total_combo_upgrade);
