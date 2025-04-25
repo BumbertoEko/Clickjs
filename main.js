@@ -32,7 +32,7 @@ function click_increase_update_counter()
 
 function enable_auto_click()
 {
-    if(clicks >= (499 * total_auto_click_purchases))
+    if(clicks >= (299 * total_auto_click_purchases))
     {
         clicks -= (499 * total_auto_click_purchases);
         total_auto_click_purchases += 1;
@@ -61,7 +61,7 @@ function combo()
 function auto_click_action()
 {
         setInterval(function(){
-            clicks += 5
+            clicks += 10;
             earned_popup_numbers_random_position_auto();
             document.getElementById("click").innerText = clicks;
         },auto_click_firerate);
@@ -80,22 +80,22 @@ function increase_click_amount()
 
 function increase_combo_multiplier()
 {
-    if(clicks >= (499 * total_combo_upgrade))
+    if(clicks >= (299 * total_combo_upgrade))
         {
             clicks -= (499 * total_combo_upgrade);
             total_combo_upgrade += 1;
-            combo_multiplier += 0.1;
+            combo_multiplier += 0.2;
         }
     refresh_clicks();
 }
 
 function auto_click_speed_upgrade()
 {
-    if(clicks >= (749 * total_auto_click_speed_upgrade))
+    if(clicks >= (549 * total_auto_click_speed_upgrade))
         {
             clicks -= (749 * total_auto_click_speed_upgrade);
             total_auto_click_speed_upgrade += 1;
-            auto_click_firerate -= 10;
+            auto_click_firerate -= 50;
         }
         refresh_clicks();
 }
@@ -132,7 +132,7 @@ function earned_popup_numbers_random_position_auto()
     popup_bounds.appendChild(popup_number);
     popup_number.appendChild(popup_actual_number);
 
-    popup_actual_number.innerText = "$" + 5
+    popup_actual_number.innerText = "$" + 10
 
     popup_number.style.marginLeft = (Math.random() * 80) + "vw";
     popup_number.style.marginTop = (Math.random() * 30) + "vh";
