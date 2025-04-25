@@ -20,7 +20,7 @@ function click_increase_update_counter()
 
     clicks += click_increase
 
-    if(combo_streak < 75) combo_streak += 1; //max limit to combo
+    if(combo_streak < 75) combo_streak += 2; //max limit to combo
 
     document.getElementById("click").innerText = clicks;
     refresh_clicks();
@@ -42,7 +42,7 @@ function enable_auto_click()
     refresh_clicks();
 }
 
-setInterval(combo, 150);
+setInterval(combo, 100);
 function combo()
 {
     document.getElementById("combo").style.height = combo_streak + "vh";
