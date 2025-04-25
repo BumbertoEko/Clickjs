@@ -1,8 +1,11 @@
 
 .upgrade-menu{
-    background-color: rgb(217, 255, 173);
+    background-color: rgb(247, 255, 173);
+    
     border-radius: 16px;
-    border: 2px solid rgb(197, 197, 197);
+    border: 2px solid rgb(0, 0, 0);
+
+    box-shadow: 2px 2px;
 }
 
 .clickme-btn{

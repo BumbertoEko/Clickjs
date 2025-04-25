@@ -138,6 +138,22 @@ function earned_popup_numbers_random_position_auto()
     }, 1000)
 }
 
+setInterval(refresh_upgrade_menu, 100);
+function refresh_upgrade_menu()
+{
+    if(clicks >= (749 * total_auto_click_speed_upgrade)) document.getElementById("auto_click_speed_btn").style.backgroundColor = "rgb(169, 255, 129)";
+        else document.getElementById("auto_click_speed_btn").style.backgroundColor = "rgb(255, 113, 113)";
+
+    if(clicks >= (499 * total_combo_upgrade)) document.getElementById("combo_upgrade_btn").style.backgroundColor = "rgb(169, 255, 129)";
+        else document.getElementById("combo_upgrade_btn").style.backgroundColor = "rgb(255, 113, 113)";
+
+    if(clicks >= (99 * total_click_upgrade)) document.getElementById("increase_click_upgrade_btn").style.backgroundColor = "rgb(169, 255, 129)";
+        else document.getElementById("increase_click_upgrade_btn").style.backgroundColor = "rgb(255, 113, 113)";
+
+    if(clicks >= (499 * total_auto_click_purchases)) document.getElementById("auto_click_upgrade_btn").style.backgroundColor = "rgb(169, 255, 129)";
+        else document.getElementById("auto_click_upgrade_btn").style.backgroundColor = "rgb(255, 113, 113)";
+
+}
 
 function refresh_clicks()
 {
