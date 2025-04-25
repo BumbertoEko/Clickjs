@@ -101,6 +101,9 @@ button:active
     margin-top: 80px;
     text-align: center;
 }
+.goal h3{
+    text-align: center;
+}
 
 .combo-sentence div{
     text-align: center;

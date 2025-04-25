@@ -2,6 +2,8 @@ var clicks = 0;
 var click_increase = 1;
 var click_addition = 0;
 
+var total = 0;
+
 var auto_cost = 20;
 var auto_click_firerate = 1000;
 var auto_click = false;
@@ -19,6 +21,8 @@ function click_increase_update_counter()
     earned_popup_numbers_random_position();
 
     clicks += click_increase
+
+    total += 1;
 
     if(combo_streak < 75) combo_streak += 2; //max limit to combo
 
@@ -171,4 +175,6 @@ function refresh_clicks()
     document.getElementById("combo").style.height = combo_streak + "vh";
     document.getElementById("click").innerText = clicks;
     document.getElementById("auto_click_speed").innerText = auto_click_firerate;
+
+    document.getElementById("total_clicks").innerText = "Total Clicks: " + total;
 }
