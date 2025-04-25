@@ -141,7 +141,12 @@ function earned_popup_numbers_random_position_auto()
 
 function refresh_clicks()
 {
-    //refresh
+    //refresh and they also update the button prices
+    document.getElementById("upgrade_click_cost").innerText = (99 * total_click_upgrade);
+    document.getElementById("upgrade_auto_click_cost").innerText = (499 * total_auto_click_purchases);
+    document.getElementById("upgrade_combo_cost").innerText = (499 * total_combo_upgrade);
+    document.getElementById("upgrade_auto_click_speed_cost").innerText = (749 * total_auto_click_speed_upgrade);
+
     document.getElementById("combo").style.height = combo_streak + "vh";
     document.getElementById("click").innerText = clicks;
     document.getElementById("auto_click_speed").innerText = auto_click_firerate;
