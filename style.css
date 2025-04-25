@@ -59,10 +59,20 @@ button:active
     transition: height 1s;
 }
 
-.combo-numbers{
+.upgrade-stats{
+    position: absolute;
+    height: 200px;
     left: 100px;
     bottom: 0;
-    position: absolute;
+
+    margin: 10px;
+    border-radius: 16px;
+    border: 2px solid black;
+
+    box-shadow: 2px 2px ;
+}
+.upgrade-stats h1{
+    margin: 10px;
 }
 
 .combo-sentence div{
