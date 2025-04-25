@@ -70,7 +70,7 @@ button:active
 
     margin: 10px;
     padding: 10px;
-    
+
     border-radius: 16px;
     border: 2px solid black;
 
@@ -78,6 +78,28 @@ button:active
 }
 .upgrade-stats h1{
     margin: 10px;
+}
+
+.goal{
+    position: absolute;
+    height: 200px;
+    left: 530px;
+    bottom: 0;
+
+    width: 35vw;
+
+    margin: 10px;
+    padding: 10px;
+
+    border-radius: 16px;
+    border: 2px solid black;
+
+    box-shadow: 2px 2px ;
+}
+
+.goal h1{
+    margin-top: 80px;
+    text-align: center;
 }
 
 .combo-sentence div{
