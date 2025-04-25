@@ -14,6 +14,8 @@ function click_increase_update_counter()
 {
     earned_popup_numbers_random_position();
 
+    clicks += click_increase
+
     if(combo_streak < 75) combo_streak += 1; //max limit to combo
 
     document.getElementById("click").innerText = clicks;
