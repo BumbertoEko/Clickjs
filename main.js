@@ -177,4 +177,5 @@ function refresh_clicks()
     document.getElementById("auto_click_speed").innerText = auto_click_firerate;
 
     document.getElementById("total_clicks").innerText = "Total Clicks: " + total;
+    document.getElementById("goalprogress").style.width = (total/2850) + "vw"; //??
 }

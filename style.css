@@ -82,14 +82,13 @@ button:active
 
 .goal{
     position: absolute;
-    height: 200px;
+    height: 220px;
     left: 530px;
     bottom: 0;
 
     width: 35vw;
 
     margin: 10px;
-    padding: 10px;
 
     border-radius: 16px;
     border: 2px solid black;
@@ -103,6 +102,22 @@ button:active
 }
 .goal h3{
     text-align: center;
+}
+
+#goalprogress{
+    position: absolute;
+
+    z-index: -1;
+    
+    height: 220px;
+    width: 0vw;
+    max-width: 35vw;
+    bottom: 0;
+
+    border-radius: 16px;
+
+    background: linear-gradient(rgb(177, 255, 113),rgb(113, 255, 172));
+    transition: width 1s;
 }
 
 .combo-sentence div{
