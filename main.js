@@ -66,6 +66,16 @@ function increase_click_amount()
     refresh_clicks();
 }
 
+function increase_combo_multiplier()
+{
+    if(clicks >= 100)
+        {
+            clicks -= 100;
+            combo_multiplier += 0.1;
+        }
+    refresh_clicks();
+}
+
 function auto_click_speed_upgrade()
 {
     if(clicks >= 250)
