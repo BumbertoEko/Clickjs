@@ -7,14 +7,15 @@ var auto_click = false;
 
 var upgrade_cost = 20;
 
-var combo_streak = 0;
+var combo_streak = 3;
+var combo_multiplier = 1;
 
 function click_increase_update_counter()
 {
-    clicks += click_increase;
     earned_popup_numbers_random_position();
 
     if(combo_streak < 75) combo_streak += 1; //max limit to combo
+
     document.getElementById("click").innerText = clicks;
     refresh_clicks();
 }
@@ -38,10 +39,12 @@ setInterval(combo, 500);
 function combo()
 {
     document.getElementById("combo").style.height = combo_streak + "vh";
-    if(combo_streak > 0)
+    if(combo_streak > 3)
     {
         combo_streak -= 1;
     }
+    
+    click_increase = (combo_streak / 2) * combo_multiplier;
 }
 
 function auto_click_action()
