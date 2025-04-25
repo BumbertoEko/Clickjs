@@ -1,5 +1,6 @@
 var clicks = 1;
 var click_increase = 1;
+var click_addition = 0;
 
 var auto_cost = 20;
 var auto_click_firerate = 1000;
@@ -46,7 +47,7 @@ function combo()
         combo_streak -= 0.5;
     }
     
-    click_increase = (combo_streak / 2) * combo_multiplier;
+    click_increase = ((combo_streak / 2) * combo_multiplier) + click_addition;
 }
 
 function auto_click_action()
@@ -63,7 +64,7 @@ function increase_click_amount()
     if(clicks >= 99)
     {
         clicks -= 99;
-        click_increase += 1;
+        click_addition += 5;
     }
     refresh_clicks();
 }
