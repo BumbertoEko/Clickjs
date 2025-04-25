@@ -6,7 +6,10 @@ var auto_cost = 20;
 var auto_click_firerate = 1000;
 var auto_click = false;
 
-var upgrade_cost = 20;
+var total_auto_click_purchases = 1; //it needs to be 1 because it multiplies it
+var total_auto_click_speed_upgrade = 1;
+var total_click_upgrade = 1;
+var total_combo_upgrade = 1;
 
 var combo_streak = 2;
 var combo_multiplier = 1;
@@ -25,9 +28,10 @@ function click_increase_update_counter()
 
 function enable_auto_click()
 {
-    if(clicks >= 499)
+    if(clicks >= (499 * total_auto_click_purchases))
     {
-        clicks -= 499;
+        clicks -= (499 * total_auto_click_purchases);
+        total_auto_click_purchases += 1;
         if(auto_click == false) 
         {
             auto_click = true;
@@ -61,9 +65,10 @@ function auto_click_action()
 
 function increase_click_amount()
 {
-    if(clicks >= 99)
+    if(clicks >= (99 * total_click_upgrade))
     {
-        clicks -= 99;
+        clicks -= (99 * total_click_upgrade);
+        total_click_upgrade += 1;
         click_addition += 5;
     }
     refresh_clicks();
@@ -71,9 +76,10 @@ function increase_click_amount()
 
 function increase_combo_multiplier()
 {
-    if(clicks >= 499)
+    if(clicks >= (499 * total_combo_upgrade))
         {
-            clicks -= 499;
+            clicks -= (499 * total_combo_upgrade);
+            total_combo_upgrade += 1;
             combo_multiplier += 0.1;
         }
     refresh_clicks();
@@ -81,11 +87,11 @@ function increase_combo_multiplier()
 
 function auto_click_speed_upgrade()
 {
-    if(clicks >= 749)
+    if(clicks >= (749 * total_auto_click_speed_upgrade))
         {
-            clicks -= 749;
+            clicks -= (749 * total_auto_click_speed_upgrade);
+            total_auto_click_speed_upgrade += 1;
             auto_click_firerate -= 10;
-            
         }
         refresh_clicks();
 }
