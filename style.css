@@ -1,0 +1,74 @@
+
+.upgrade-menu{
+    background-color: rgb(217, 255, 173);
+    border-radius: 16px;
+    border: 2px solid rgb(197, 197, 197);
+}
+
+.clickme-btn{
+    text-align: center;
+    margin-top: 20px;
+}
+
+button{
+    background-color: rgb(255, 255, 255);
+    box-shadow: 2px 2px ;
+
+    transition: transform 0.3s;
+}
+
+button:hover{
+    background-color: rgb(212, 212, 212);
+    transform: scale(1.03);
+}
+
+button:active
+{
+    transform: scale(1.1); 
+}
+
+.combo-display{
+    position: absolute;
+
+    height: 75vh;
+    width: 50px;
+    bottom: 0;
+    margin: 10px;
+
+    border-radius: 16px;
+    box-shadow: 2px 2px ;
+
+    border: 2px solid rgb(0, 0, 0);
+}
+
+#combo{
+    position: absolute;
+
+    z-index: -1;
+    
+    height: 0vh;
+    max-height: 75vh;
+    width: 50px;
+    bottom: 0;
+
+    border-radius: 16px;
+
+    background: linear-gradient(rgb(255, 113, 113),rgb(255, 253, 113));
+    transition: height 1s;
+}
+
+.combo-numbers{
+    left: 100px;
+    bottom: 0;
+    position: absolute;
+}
+
+.combo-sentence div{
+    text-align: center;
+    font-size: 40px;
+}
+
+button{
+    margin: 10px;
+    border-radius: 16px;
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="main.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="upgrade-menu">
+    <button onclick="enable_auto_click()"><h1>AUTO CLICK - COST $100 - <span id="auto_click_speed">1000</span>MS</h1></button>
+    <button onclick="increase_click_amount()"><h1>UPGRADE CLICK $20</h1></button>
+    <button onclick="increase_click_amount()"><h1>UPGRADE COMBO $20</h1></button>
+    <button onclick="auto_click_speed_upgrade()"><h1>UPGRADE AUTO CLICK SPEED $250</h1></button>
+    </div>
+    
+    <div class="clickme-btn">
+        <button onclick="click_increase_update_counter()"><h1>CLICK ME $<span id="click">0</span></h1></button>
+    </div>
+
+    <div class="combo-display">
+        <div class="combo-sentence">
+            <div>C</div>
+            <div>O</div>
+            <div>M</div>
+            <div>B</div>
+            <div>O</div>
+            <br>
+            <div>M</div>
+            <div>E</div>
+            <div>T</div>
+            <div>E</div>
+            <div>R</div>
+        </div>
+        <div id="combo"></div>
+    </div>
+    <div class="combo-numbers">
+        <h1>numbers here</h1>
+    </div>
+</body>
+</html>
