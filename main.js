@@ -7,7 +7,7 @@ var auto_click = false;
 
 var upgrade_cost = 20;
 
-var combo_streak = 3;
+var combo_streak = 2;
 var combo_multiplier = 1;
 
 function click_increase_update_counter()
@@ -24,9 +24,9 @@ function click_increase_update_counter()
 
 function enable_auto_click()
 {
-    if(clicks >= 100)
+    if(clicks >= 499)
     {
-        clicks -= 100;
+        clicks -= 499;
         if(auto_click == false) 
         {
             auto_click = true;
@@ -37,13 +37,13 @@ function enable_auto_click()
     refresh_clicks();
 }
 
-setInterval(combo, 500);
+setInterval(combo, 150);
 function combo()
 {
     document.getElementById("combo").style.height = combo_streak + "vh";
-    if(combo_streak > 3)
+    if(combo_streak > 2)
     {
-        combo_streak -= 1;
+        combo_streak -= 0.5;
     }
     
     click_increase = (combo_streak / 2) * combo_multiplier;
@@ -60,9 +60,9 @@ function auto_click_action()
 
 function increase_click_amount()
 {
-    if(clicks >= 20)
+    if(clicks >= 99)
     {
-        clicks -= 20;
+        clicks -= 99;
         click_increase += 1;
     }
     refresh_clicks();
@@ -70,9 +70,9 @@ function increase_click_amount()
 
 function increase_combo_multiplier()
 {
-    if(clicks >= 100)
+    if(clicks >= 499)
         {
-            clicks -= 100;
+            clicks -= 499;
             combo_multiplier += 0.1;
         }
     refresh_clicks();
@@ -80,9 +80,9 @@ function increase_combo_multiplier()
 
 function auto_click_speed_upgrade()
 {
-    if(clicks >= 250)
+    if(clicks >= 749)
         {
-            clicks -= 250;
+            clicks -= 749;
             auto_click_firerate -= 10;
             
         }
