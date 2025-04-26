@@ -1,4 +1,5 @@
 var clicks = 0;
+var click_increase_fixed = click_increase; 
 var click_increase = 1;
 var click_addition = 0;
 
@@ -19,8 +20,8 @@ var combo_multiplier = 1;
 function click_increase_update_counter()
 {
     earned_popup_numbers_random_position();
-
-    clicks += click_increase
+    
+    clicks += click_increase;
 
     total += 1;
 
@@ -56,6 +57,7 @@ function combo()
     }
     
     click_increase = ((combo_streak / 2) * combo_multiplier) + click_addition;
+    click_increase_fixed = click_increase.toFixed(2);
 }
 
 function auto_click_action()
@@ -111,7 +113,7 @@ function earned_popup_numbers_random_position()
     popup_bounds.appendChild(popup_number);
     popup_number.appendChild(popup_actual_number);
 
-    popup_actual_number.innerText = "$" + click_increase
+    popup_actual_number.innerText = "$" + click_increase.toFixed(2);
 
     popup_number.style.marginLeft = (Math.random() * 80) + "vw";
     popup_number.style.marginTop = (Math.random() * 30) + "vh";
@@ -173,7 +175,7 @@ function refresh_clicks()
     document.getElementById("upgrade_auto_click_speed_cost").innerText = (749 * total_auto_click_speed_upgrade);
 
     document.getElementById("combo").style.height = combo_streak + "vh";
-    document.getElementById("click").innerText = clicks;
+    document.getElementById("click").innerText = clicks.toFixed(2);
     document.getElementById("auto_click_speed").innerText = auto_click_firerate;
 
     document.getElementById("total_clicks").innerText = "Total Clicks: " + total;
