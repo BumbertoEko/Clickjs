@@ -63,7 +63,7 @@ function auto_click_action()
         setInterval(function(){
             clicks += 10;
             earned_popup_numbers_random_position_auto();
-            document.getElementById("click").innerText = clicks;
+            document.getElementById("click").innerText = clicks.toFixed(2);
         },auto_click_firerate);
 }
 
