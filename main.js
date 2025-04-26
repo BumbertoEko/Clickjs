@@ -1,4 +1,4 @@
-var clicks = 1000000;
+var clicks = 0;
 var click_increase = 1;
 var click_addition = 0;
 
@@ -188,5 +188,5 @@ function refresh_clicks()
     document.getElementById("auto_click_speed").innerText = auto_click_firerate;
 
     document.getElementById("total_clicks").innerText = "Total Clicks: " + total;
-    document.getElementById("goalprogress").style.width = (total/2850) + "vw"; //??
+    document.getElementById("goalprogress").style.width = (clicks/2850) + "vw"; //??
 }
