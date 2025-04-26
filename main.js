@@ -156,6 +156,7 @@ function earned_popup_numbers_random_position_auto()
 setInterval(refresh_upgrade_menu, 100);
 function refresh_upgrade_menu()
 {
+    refresh_clicks();
     if(clicks >= (749 * total_auto_click_speed_upgrade)) document.getElementById("auto_click_speed_btn").style.backgroundColor = "rgb(169, 255, 129)";
         else document.getElementById("auto_click_speed_btn").style.backgroundColor = "rgb(255, 113, 113)";
 
