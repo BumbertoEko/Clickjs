@@ -64,7 +64,9 @@ function combo()
 function auto_click_action()
 {
         setInterval(function(){
-            clicks += 10;
+
+            clicks += (combo_streak / 2) * combo_multiplier;
+
             earned_popup_numbers_random_position_auto();
             document.getElementById("click").innerText = clicks.toFixed(2);
         },auto_click_firerate);
@@ -138,7 +140,10 @@ function earned_popup_numbers_random_position_auto()
     popup_bounds.appendChild(popup_number);
     popup_number.appendChild(popup_actual_number);
 
-    popup_actual_number.innerText = "$" + 10
+    //the only purpose of this variable is this
+    let fixed_result = (combo_streak / 2) * combo_multiplier;
+
+    popup_actual_number.innerText = "$" + fixed_result.toFixed(2);
 
     popup_number.style.marginLeft = (Math.random() * 80) + "vw";
     popup_number.style.marginTop = (Math.random() * 30) + "vh";
