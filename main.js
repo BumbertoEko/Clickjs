@@ -1,4 +1,4 @@
-var clicks = 0;
+var clicks = 100000;
 var click_increase = 1;
 var click_addition = 0;
 
@@ -7,6 +7,9 @@ var total = 0;
 var auto_cost = 20;
 var auto_click_firerate = 1000;
 var auto_click = false;
+
+var auto_click_upgrade_max = false;
+var auto_click_speed_upgrade_max = false;
 
 var total_auto_click_purchases = 1; //it needs to be 1 because it multiplies it
 var total_auto_click_speed_upgrade = 1;
@@ -100,7 +103,7 @@ function auto_click_speed_upgrade()
     {
         if(clicks >= (549 * total_auto_click_speed_upgrade))
             {
-                clicks -= (749 * total_auto_click_speed_upgrade);
+                clicks -= (549 * total_auto_click_speed_upgrade);
                 total_auto_click_speed_upgrade += 1;
                 auto_click_firerate -= 50;
             }
@@ -157,8 +160,11 @@ setInterval(refresh_upgrade_menu, 100);
 function refresh_upgrade_menu()
 {
     refresh_clicks();
-    if(clicks >= (749 * total_auto_click_speed_upgrade)) document.getElementById("auto_click_speed_btn").style.backgroundColor = "rgb(169, 255, 129)";
+    //make it green if you can buy it or red if you cant
+    if(clicks >= (549 * total_auto_click_speed_upgrade)) document.getElementById("auto_click_speed_btn").style.backgroundColor = "rgb(169, 255, 129)";
         else document.getElementById("auto_click_speed_btn").style.backgroundColor = "rgb(255, 113, 113)";
+    //gray out when maxed
+    if (auto_click_speed_upgrade_max == true) document.getElementById("auto_click_speed_btn").style.backgroundColor = "rgb(150, 150, 150)";
 
     if(clicks >= (499 * total_combo_upgrade)) document.getElementById("combo_upgrade_btn").style.backgroundColor = "rgb(169, 255, 129)";
         else document.getElementById("combo_upgrade_btn").style.backgroundColor = "rgb(255, 113, 113)";
@@ -168,7 +174,8 @@ function refresh_upgrade_menu()
 
     if(clicks >= (499 * total_auto_click_purchases)) document.getElementById("auto_click_upgrade_btn").style.backgroundColor = "rgb(169, 255, 129)";
         else document.getElementById("auto_click_upgrade_btn").style.backgroundColor = "rgb(255, 113, 113)";
-
+    //gray out when maxed
+    if (auto_click_upgrade_max == true) document.getElementById("auto_click_upgrade_btn").style.backgroundColor = "rgb(150, 150, 150)";
 }
 
 function refresh_clicks()
@@ -182,12 +189,12 @@ function refresh_clicks()
     document.getElementById("upgrade_click_cost").innerText = (99 * total_click_upgrade);
 
     if(total_auto_click_purchases < 20) document.getElementById("upgrade_auto_click_cost").innerText = (499 * total_auto_click_purchases);
-    else document.getElementById("upgrade_auto_click_cost").innerText = "MAX"
+    else {document.getElementById("upgrade_auto_click_cost").innerText = "MAX"; auto_click_upgrade_max = true;}
 
     document.getElementById("upgrade_combo_cost").innerText = (499 * total_combo_upgrade);
     
-    if(total_auto_click_speed_upgrade < 15) document.getElementById("upgrade_auto_click_speed_cost").innerText = (749 * total_auto_click_speed_upgrade);
-    else document.getElementById("upgrade_auto_click_speed_cost").innerText = "MAX"
+    if(total_auto_click_speed_upgrade < 15) document.getElementById("upgrade_auto_click_speed_cost").innerText = (549 * total_auto_click_speed_upgrade);
+    else {document.getElementById("upgrade_auto_click_speed_cost").innerText = "MAX"; auto_click_speed_upgrade_max = true;}
 
     document.getElementById("combo").style.height = combo_streak + "vh";
     document.getElementById("click").innerText = clicks.toFixed(2);
