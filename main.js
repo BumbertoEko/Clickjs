@@ -32,16 +32,19 @@ function click_increase_update_counter()
 
 function enable_auto_click()
 {
-    if(clicks >= (299 * total_auto_click_purchases))
+    if(total_auto_click_purchases < 20)
     {
-        clicks -= (299 * total_auto_click_purchases);
-        total_auto_click_purchases += 1;
-        if(auto_click == false) 
+        if(clicks >= (299 * total_auto_click_purchases))
         {
-            auto_click = true;
-            auto_click_action();
+            clicks -= (299 * total_auto_click_purchases);
+            total_auto_click_purchases += 1;
+            if(auto_click == false) 
+            {
+                auto_click = true;
+                auto_click_action();
+            }
+            else auto_click = false;
         }
-        else auto_click = false;
     }
     refresh_clicks();
 }
@@ -171,7 +174,10 @@ function refresh_clicks()
     document.getElementById("auto_click_speed_upgrade_total").innerText = "Total Auto Click Speed Upgrades: " + total_auto_click_speed_upgrade;
 
     document.getElementById("upgrade_click_cost").innerText = (99 * total_click_upgrade);
-    document.getElementById("upgrade_auto_click_cost").innerText = (499 * total_auto_click_purchases);
+
+    if(total_auto_click_purchases < 20) document.getElementById("upgrade_auto_click_cost").innerText = (499 * total_auto_click_purchases);
+    else document.getElementById("upgrade_auto_click_cost").innerText = "MAX"
+
     document.getElementById("upgrade_combo_cost").innerText = (499 * total_combo_upgrade);
     
     if(total_auto_click_speed_upgrade < 15) document.getElementById("upgrade_auto_click_speed_cost").innerText = (749 * total_auto_click_speed_upgrade);
