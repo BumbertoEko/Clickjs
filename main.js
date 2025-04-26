@@ -1,5 +1,4 @@
 var clicks = 0;
-var click_increase_fixed = click_increase; 
 var click_increase = 1;
 var click_addition = 0;
 
@@ -57,7 +56,6 @@ function combo()
     }
     
     click_increase = ((combo_streak / 2) * combo_multiplier) + click_addition;
-    click_increase_fixed = click_increase.toFixed(2);
 }
 
 function auto_click_action()
