@@ -1,4 +1,4 @@
-var clicks = 100000;
+var clicks = 0;
 var click_increase = 1;
 var click_addition = 0;
 

@@ -19,7 +19,7 @@ button{
     background-color: rgb(255, 255, 255);
     box-shadow: 2px 2px ;
 
-    transition: transform 0.3s;
+    transition: transform 0.3s, background-color 0.2s;
 }
 
 button:hover{
@@ -29,6 +29,7 @@ button:hover{
 
 button:active
 {
+    background-color: white;
     transform: scale(1.1); 
 }
 
