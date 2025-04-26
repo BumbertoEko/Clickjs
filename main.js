@@ -1,4 +1,4 @@
-var clicks = 0;
+var clicks = 1000000;
 var click_increase = 1;
 var click_addition = 0;
 
@@ -34,7 +34,7 @@ function enable_auto_click()
 {
     if(clicks >= (299 * total_auto_click_purchases))
     {
-        clicks -= (499 * total_auto_click_purchases);
+        clicks -= (299 * total_auto_click_purchases);
         total_auto_click_purchases += 1;
         if(auto_click == false) 
         {
@@ -91,13 +91,16 @@ function increase_combo_multiplier()
 
 function auto_click_speed_upgrade()
 {
-    if(clicks >= (549 * total_auto_click_speed_upgrade))
-        {
-            clicks -= (749 * total_auto_click_speed_upgrade);
-            total_auto_click_speed_upgrade += 1;
-            auto_click_firerate -= 50;
-        }
-        refresh_clicks();
+    if(total_auto_click_speed_upgrade < 15)
+    {
+        if(clicks >= (549 * total_auto_click_speed_upgrade))
+            {
+                clicks -= (749 * total_auto_click_speed_upgrade);
+                total_auto_click_speed_upgrade += 1;
+                auto_click_firerate -= 50;
+            }
+    }
+    refresh_clicks();
 }
 
 function earned_popup_numbers_random_position()
@@ -170,7 +173,9 @@ function refresh_clicks()
     document.getElementById("upgrade_click_cost").innerText = (99 * total_click_upgrade);
     document.getElementById("upgrade_auto_click_cost").innerText = (499 * total_auto_click_purchases);
     document.getElementById("upgrade_combo_cost").innerText = (499 * total_combo_upgrade);
-    document.getElementById("upgrade_auto_click_speed_cost").innerText = (749 * total_auto_click_speed_upgrade);
+    
+    if(total_auto_click_speed_upgrade < 15) document.getElementById("upgrade_auto_click_speed_cost").innerText = (749 * total_auto_click_speed_upgrade);
+    else document.getElementById("upgrade_auto_click_speed_cost").innerText = "MAX"
 
     document.getElementById("combo").style.height = combo_streak + "vh";
     document.getElementById("click").innerText = clicks.toFixed(2);
