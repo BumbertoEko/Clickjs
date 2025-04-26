@@ -1,4 +1,4 @@
-var clicks = 99990;
+var clicks = 0;
 var click_increase = 1;
 var click_addition = 0;
 
@@ -197,7 +197,7 @@ function close_victory_menu()
 function refresh_clicks()
 {
     //refresh and they also update the button prices
-    document.getElementById("click_upgrade_total").innerText = "Total Click Gain: " + click_addition;
+    document.getElementById("click_upgrade_total").innerText = "Total Click Gain: " + (click_addition + 1);
     document.getElementById("combo_upgrade_total").innerText = "Total Combo Upgrades: " + total_combo_upgrade;
     document.getElementById("auto_click_upgrade_total").innerText = "Total Auto Click Upgrades: " + total_auto_click_purchases;
     document.getElementById("auto_click_speed_upgrade_total").innerText = "Total Auto Click Speed Upgrades: " + total_auto_click_speed_upgrade;
