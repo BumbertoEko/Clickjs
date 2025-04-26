@@ -1,4 +1,4 @@
-var clicks = 0;
+var clicks = 99990;
 var click_increase = 1;
 var click_addition = 0;
 
@@ -18,6 +18,8 @@ var total_combo_upgrade = 1;
 
 var combo_streak = 2;
 var combo_multiplier = 1;
+
+var won = false;
 
 function click_increase_update_counter()
 {
@@ -160,6 +162,7 @@ setInterval(refresh_upgrade_menu, 100);
 function refresh_upgrade_menu()
 {
     refresh_clicks();
+    check_if_goal_reached();
     //make it green if you can buy it or red if you cant
     if(clicks >= (549 * total_auto_click_speed_upgrade)) document.getElementById("auto_click_speed_btn").style.backgroundColor = "rgb(169, 255, 129)";
         else document.getElementById("auto_click_speed_btn").style.backgroundColor = "rgb(255, 113, 113)";
@@ -176,6 +179,19 @@ function refresh_upgrade_menu()
         else document.getElementById("auto_click_upgrade_btn").style.backgroundColor = "rgb(255, 113, 113)";
     //gray out when maxed
     if (auto_click_upgrade_max == true) document.getElementById("auto_click_upgrade_btn").style.backgroundColor = "rgb(150, 150, 150)";
+}
+
+function check_if_goal_reached()
+{
+    if(won == false)
+    {
+        if(clicks >= 100000) {document.getElementById("victory").style.display = "block"; won = true;}
+    }
+}
+
+function close_victory_menu()
+{
+    if(won == true) document.getElementById("victory").style.display = "none";
 }
 
 function refresh_clicks()
