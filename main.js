@@ -29,7 +29,7 @@ function click_increase_update_counter()
 
     total += 1;
 
-    if(combo_streak < 75) combo_streak += 2; //max limit to combo
+    if(combo_streak < 96) combo_streak += 2; //max limit to combo
 
     document.getElementById("click").innerText = clicks;
     refresh_clicks();
@@ -92,7 +92,7 @@ function increase_combo_multiplier()
 {
     if(clicks >= (299 * total_combo_upgrade))
         {
-            clicks -= (499 * total_combo_upgrade);
+            clicks -= (299 * total_combo_upgrade);
             total_combo_upgrade += 1;
             combo_multiplier += 0.2;
         }
@@ -158,7 +158,7 @@ function earned_popup_numbers_random_position_auto()
     }, 1000)
 }
 
-setInterval(refresh_upgrade_menu, 100);
+setInterval(refresh_upgrade_menu, 50);
 function refresh_upgrade_menu()
 {
     refresh_clicks();
@@ -217,5 +217,6 @@ function refresh_clicks()
     document.getElementById("auto_click_speed").innerText = auto_click_firerate;
 
     document.getElementById("total_clicks").innerText = "Total Clicks: " + total;
-    document.getElementById("goalprogress").style.width = (clicks/2850) + "vw"; //??
+
+    document.getElementById("goalprogress").style.width = (clicks/1480) + "vw"; //?? this doesnt automatically adjust to the screen but i dont know how to make it dynamic
 }

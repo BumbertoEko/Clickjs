@@ -1,9 +1,15 @@
+html, body{
+    height: 100%;
+    margin: 0;
+}
 
 .upgrade-menu{
     background-color: rgb(247, 255, 173);
     
     border-radius: 16px;
     border: 2px solid rgb(0, 0, 0);
+    
+    margin: 20px;
 
     box-shadow: 2px 2px;
 }
@@ -14,16 +20,14 @@
 }
 
 #victory{
+    position: relative;
     /*hide victory*/
     display: none;
 
     background: linear-gradient(rgb(177, 255, 113),rgb(113, 255, 172));
 
-    margin-top: 20px;
-    margin-left: 150px;
-    margin-right: 150px;
-
     padding: 50px;
+    margin: 20px;
 
     text-align: center;
 
@@ -52,13 +56,28 @@ button:active
     transform: scale(1.1); 
 }
 
-.combo-display{
-    position: absolute;
+.container{
+    display: flex;
+    flex-direction: row;
 
-    height: 75vh;
+    height: 100vh;
+    margin-top: auto;
+}
+.container2{
+    display: flex;
+    flex-direction: column;
+}
+
+.combo-display{
+    display: flex;
+    flex-direction: column;
+
+    height: 96vh;
     width: 50px;
-    bottom: 0;
+
     margin: 10px;
+
+    margin-top: auto;
 
     border-radius: 16px;
     box-shadow: 2px 2px ;
@@ -66,15 +85,21 @@ button:active
     border: 2px solid rgb(0, 0, 0);
 }
 
-#combo{
+.combo-sentence{
     position: absolute;
+    top: 25vh;
+    left: 18px;
+}
+
+#combo{
 
     z-index: -1;
     
     height: 0vh;
-    max-height: 75vh;
+    max-height: 96vh;
     width: 50px;
-    bottom: 0;
+    
+    margin-top: auto;
 
     border-radius: 16px;
 
@@ -83,10 +108,9 @@ button:active
 }
 
 .upgrade-stats{
-    position: absolute;
     height: 200px;
-    left: 100px;
-    bottom: 0;
+
+    flex-shrink: 0;
 
     margin: 10px;
     padding: 10px;
@@ -101,12 +125,9 @@ button:active
 }
 
 .goal{
-    position: absolute;
     height: 220px;
-    left: 530px;
-    bottom: 0;
 
-    width: 35vw;
+    width: 100%;
 
     margin: 10px;
 
@@ -131,9 +152,8 @@ button:active
     
     height: 220px;
     width: 0vw;
-    max-width: 35vw;
-    bottom: 0;
 
+    bottom: 12px;
     border-radius: 16px;
 
     background: linear-gradient(rgb(177, 255, 113),rgb(113, 255, 172));
@@ -151,7 +171,7 @@ button:active
     margin-right: auto;
 
     width: 80vw;
-    height: 40vh;
+    height: 50vh;
 }
 
 @keyframes fade_out {
